@@ -53,7 +53,7 @@ const schema = {
       content="limpieza industrial, mantenimiento industrial, limpieza comercial, sanitización, fumigación, Puebla, CDMX, Querétaro, Tlaxcala, Pachuca"
     />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/p-icon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="Perfect Clean" />
@@ -73,5 +73,14 @@ const schema = {
       Saltar al contenido
     </a>
     <slot />
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        easing: "ease",
+        duration: 1800,
+        once: true,
+      });
+    </script>
   </body>
 </html>
