@@ -1,12 +1,16 @@
 ---
-const areas = ['Puebla', 'Cd. de México', 'Querétaro', 'Tlaxcala', 'Pachuca'];
+const areas = ["Puebla", "Cd. de México", "Querétaro", "Tlaxcala", "Pachuca"];
 ---
+
 <section class="section contact" id="contacto">
   <div class="container grid contact-grid">
     <div>
       <p class="eyebrow">Contáctanos</p>
       <h2 class="section-title">¿Necesitas más información?</h2>
-      <p class="lead">Estamos listos para ayudarte. Cotiza tu servicio y recibe una propuesta adaptada a tus espacios y operación.</p>
+      <p class="lead">
+        Estamos listos para ayudarte. Cotiza tu servicio y recibe una propuesta
+        adaptada a tus espacios y operación.
+      </p>
 
       <div class="contact-cards">
         <div class="contact-card">
@@ -16,9 +20,15 @@ const areas = ['Puebla', 'Cd. de México', 'Querétaro', 'Tlaxcala', 'Pachuca'];
         </div>
         <div class="contact-card">
           <span class="label">Correo electrónico</span>
-          <a href="mailto:perfectclean.puebla@gmail.com">perfectclean.puebla@gmail.com</a>
-          <a href="mailto:omar.perfectclean@gmail.com">omar.perfectclean@gmail.com</a>
-          <a href="mailto:carlos.perfectclean@gmail.com">carlos.perfectclean@gmail.com</a>
+          <a href="mailto:perfectclean.puebla@gmail.com">
+            perfectclean.puebla@gmail.com
+          </a>
+          <a href="mailto:omar.perfectclean@gmail.com">
+            omar.perfectclean@gmail.com
+          </a>
+          <a href="mailto:carlos.perfectclean@gmail.com">
+            carlos.perfectclean@gmail.com
+          </a>
         </div>
         <div class="contact-card">
           <span class="label">Horario</span>
@@ -31,37 +41,266 @@ const areas = ['Puebla', 'Cd. de México', 'Querétaro', 'Tlaxcala', 'Pachuca'];
       <p class="eyebrow">Cobertura</p>
       <h3>Cubrimos tu servicio de rutina en:</h3>
       <div class="areas">
-        {areas.map((a) => <span class="area">{a}</span>)}
+        {areas.map((a) => (
+          <span class="area">{a}</span>
+        ))}
       </div>
       <div class="cta-box">
-        <p>Solicita un levantamiento en sitio y diseñamos la fórmula ideal para tu operación.</p>
-        <a class="btn btn-primary" href="mailto:perfectclean.puebla@gmail.com?subject=Cotizaci%C3%B3n%20Perfect%20Clean">Cotiza por correo</a>
+        <p>
+          Solicita un levantamiento en sitio y diseñamos la fórmula ideal para
+          tu operación.
+        </p>
+        <div>
+          <div>
+            <form
+              id="formulariowtsp"
+              action=""
+              class="formulariowtsp"
+              data-aos="fade-up"
+              data-aos-easing="linear"
+              data-aos-duration="1000"
+            >
+              <a
+                style="display: none;"
+                href="https://api.whatsapp.com/send?phone=5215581853675&text=hola%20gustavo"
+                target="_blank"
+              >
+                Envia un mensaje via WhatsApp
+              </a>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Ingresa tu nombre..."
+                required
+              />
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Ingresa tu correo electrónico..."
+                required
+              />
+
+              <select name="service" id="service">
+                <option selected="true" disabled="disabled">
+                  Seleccionar un servicio
+                </option>
+                <option value="Plan Fit">Plan Fit (Limpieza de rutina)</option>
+                <option value="Plan Elite">
+                  Plan Elite (Limpieza profunda)
+                </option>
+                <option value="Plan Smart">
+                  Plan Smart (Limpieza especializada)
+                </option>
+                <option value="Otros">Otros</option>
+              </select>
+
+              <textarea
+                name="subject"
+                id="subject"
+                cols="10"
+                rows="10"
+                placeholder="Ingresa tu mensaje aquí..."
+              ></textarea>
+
+              <button type="submit" id="sendbttn" class="btnwtsp">
+                <i class="fab fa-whatsapp" id="icon-wts"></i> ENVIAR WHATSAPP
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 <style>
-  .contact { background: #0e2f42; color: #fff; }
-  .eyebrow { color: #8fe3f3; }
-  .section-title { color: #fff; }
-  .lead { color: rgba(255,255,255,.82); max-width: 600px; margin-bottom: 2rem; font-size: 1.05rem; }
-  .contact-grid { grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: start; }
-  .contact-cards { display: grid; gap: 1rem; }
+  .contact {
+    background: #0e2f42;
+    color: #fff;
+  }
+  .eyebrow {
+    color: #8fe3f3;
+  }
+  .section-title {
+    color: #fff;
+  }
+  .lead {
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 600px;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+  .contact-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .contact-cards {
+    display: grid;
+    gap: 1rem;
+  }
   .contact-card {
-    padding: 1.25rem 0; border-top: 1px solid rgba(255,255,255,.14);
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
-  .contact-card .label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8fe3f3; margin-bottom: .5rem; }
-  .contact-card a, .contact-card p { display: block; color: rgba(255,255,255,.92); font-size: 1rem; margin-bottom: .25rem; }
-  .contact-card a:hover { color: #8fe3f3; }
-  .coverage { background: #fff; color: var(--text); border: none; }
-  .coverage .eyebrow { color: var(--primary); }
-  .coverage h3 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 1.25rem; }
-  .areas { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 2rem; }
+  .contact-card .label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8fe3f3;
+    margin-bottom: 0.5rem;
+  }
+  .contact-card a,
+  .contact-card p {
+    display: block;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .contact-card a:hover {
+    color: #8fe3f3;
+  }
+  .coverage {
+    background: #fff;
+    color: var(--text);
+    border: none;
+  }
+  .coverage .eyebrow {
+    color: var(--primary);
+  }
+  .coverage h3 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+  }
+  .areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
   .area {
-    padding: .55rem .9rem; border-radius: 999px; background: var(--surface-alt); color: var(--primary-dark);
-    font-weight: 700; font-size: .9rem; border: 1px solid var(--line);
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid var(--line);
   }
-  .cta-box { padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .cta-box p { color: var(--muted); margin-bottom: 1rem; }
-  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  .cta-box {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .cta-box p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .formulariowtsp {
+    display: grid;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(11, 95, 135, 0.08);
+  }
+
+  .formulariowtsp input,
+  .formulariowtsp select,
+  .formulariowtsp textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .formulariowtsp input::placeholder,
+  .formulariowtsp textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .formulariowtsp input:focus,
+  .formulariowtsp select:focus,
+  .formulariowtsp textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 95, 135, 0.12);
+  }
+
+  .formulariowtsp textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .btnwtsp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    border: none;
+    padding: 0.9rem 1.25rem;
+    border-radius: 999px;
+    background: #128c7e;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .btnwtsp:hover {
+    background: #075e54;
+    transform: translateY(-1px);
+  }
+
+  .btnwtsp:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#formulariowtsp");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const message = [
+      `Nombre:\n${formData.get("name") ?? ""}`,
+      `Email:\n${formData.get("email") ?? ""}`,
+      `Servicio:\n${formData.get("service") ?? ""}`,
+      `Asunto:\n${formData.get("subject") ?? ""}`,
+    ].join("\n\n");
+
+    const url = new URL("https://api.whatsapp.com/send");
+    url.searchParams.set("phone", "5215581853675");
+    url.searchParams.set("text", message);
+
+    window.open(url.toString(), "_blank", "noopener,noreferrer");
+  });
+</script>

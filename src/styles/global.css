@@ -33,6 +33,8 @@ a { color: inherit; text-decoration: none; }
 .skip-link { position: absolute; left: -999px; top: .75rem; background: #fff; color: var(--primary-dark); padding: .6rem .9rem; border-radius: .5rem; z-index: 100; font-weight: 700; }
 .skip-link:focus { left: .75rem; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 .grid { display: grid; gap: 1.5rem; }
 .btn {
