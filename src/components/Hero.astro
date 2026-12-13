@@ -1,18 +1,29 @@
 ---
+import heroImage from "../assets/images/limpieza-01.webp";
 ---
+
 <section class="hero" id="inicio">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div
+    class="hero-photo"
+    aria-hidden="true"
+    style={`background-image: url('${heroImage.src}')`}
+  >
+  </div>
+  <div class="hero-orb orb-1" aria-hidden="true"></div>
+  <div class="hero-orb orb-2" aria-hidden="true"></div>
+
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Limpieza y mantenimiento industrial</p>
-      <h1>No somos los únicos,<br /><span>pero sí los mejores.</span></h1>
+      <h1>No somos los únicos, <span>pero sí los mejores.</span></h1>
       <p class="lead">
-        Entendemos tus necesidades, nos adaptamos a tu presupuesto y gestionamos tu servicio de limpieza
-        con personal capacitado, procesos claros y cumplimiento normativo.
+        Entendemos tus necesidades, nos adaptamos a tu presupuesto y gestionamos
+        tu servicio de limpieza con personal capacitado, procesos claros y
+        cumplimiento normativo.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#contacto">Solicitar cotización</a>
-        <a class="btn btn-outline" href="#servicios">Conocer servicios</a>
+        <a class="btn btn-outline" href="#portafolio">Ver portafolio</a>
       </div>
       <div class="trust">
         <div><strong>100%</strong><span>Personal capacitado</span></div>
@@ -20,6 +31,7 @@
         <div><strong>5+</strong><span>Ciudades con cobertura</span></div>
       </div>
     </div>
+
     <div class="hero-panel">
       <div class="panel-card">
         <p class="panel-title">Servicio especializado para sectores</p>
@@ -36,44 +48,264 @@
       </div>
     </div>
   </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Desliza</span>
+    <i></i>
+  </div>
 </section>
+
 <style>
   .hero {
-    position: relative; color: #fff; padding: 6.5rem 0 5rem; overflow: hidden;
-    background: linear-gradient(135deg, #073a54 0%, #0b5f87 55%, #147aa8 100%);
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
+    position: relative;
+    isolation: isolate;
+    color: #fff;
+    padding: 6.5rem 0 6rem;
+    overflow: hidden;
     background:
-      radial-gradient(circle at 80% 20%, rgba(37,176,201,.35), transparent 28%),
-      radial-gradient(circle at 20% 80%, rgba(255,255,255,.08), transparent 24%),
-      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
+      radial-gradient(circle at 15% 15%, rgba(37, 176, 201, 0.28), transparent 34%),
+      linear-gradient(135deg, #062f45 0%, #0b5f87 52%, #1379a5 100%);
   }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr .9fr; gap: 3rem; align-items: center; }
-  .eyebrow { color: #a8dff0; }
-  h1 { font-size: clamp(2.7rem, 6vw, 4.8rem); line-height: 1.05; margin-bottom: 1.25rem; letter-spacing: -.02em; }
-  h1 span { color: #8fe3f3; }
-  .lead { font-size: 1.12rem; color: rgba(255,255,255,.88); max-width: 640px; margin-bottom: 2rem; }
-  .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
-  .trust { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
-  .trust div { padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.18); }
-  .trust strong { display: block; font-size: 1.35rem; }
-  .trust span { font-size: .88rem; color: rgba(255,255,255,.76); }
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    background-color: #062f45;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    pointer-events: none;
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        100deg,
+        rgba(4, 24, 36, 0.96) 0%,
+        rgba(5, 36, 53, 0.88) 34%,
+        rgba(6, 51, 74, 0.62) 66%,
+        rgba(7, 60, 85, 0.46) 100%
+      ),
+      linear-gradient(180deg, rgba(4, 24, 36, 0.1), rgba(4, 24, 36, 0.55));
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 540px;
+    height: 540px;
+    top: -180px;
+    right: -140px;
+    background: radial-gradient(circle, rgba(37, 176, 201, 0.42), transparent 66%);
+    animation: floatSlow 15s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 430px;
+    height: 430px;
+    bottom: -190px;
+    left: -140px;
+    background: radial-gradient(circle, rgba(143, 227, 243, 0.24), transparent 66%);
+    animation: drift 19s ease-in-out infinite;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-copy {
+    position: relative;
+    padding: clamp(1.6rem, 3.4vw, 3rem);
+    overflow: hidden;
+    background: linear-gradient(150deg, rgba(6, 26, 39, 0.82), rgba(7, 45, 64, 0.56));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 30px 90px -30px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    animation: fadeUp 0.9s var(--ease) both;
+  }
+  .hero-copy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 0% 0%, rgba(143, 227, 243, 0.18), transparent 44%);
+    pointer-events: none;
+  }
+  .hero-copy > * {
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    color: #a8dff0;
+  }
+  .eyebrow::before {
+    background: linear-gradient(90deg, #8fe3f3, transparent);
+  }
+  h1 {
+    color: #fff;
+    font-size: clamp(2.7rem, 6vw, 4.8rem);
+    line-height: 1.03;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.03em;
+  }
+  h1 span {
+    color: #8fe3f3;
+    background: linear-gradient(100deg, #8fe3f3, #ffffff 45%, #8fe3f3);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 7s ease-in-out infinite;
+  }
+  .lead {
+    font-size: 1.12rem;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 640px;
+    margin-bottom: 2rem;
+  }
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.4rem;
+  }
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .trust div {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    transition: border-color 0.3s var(--ease);
+  }
+  .trust div:hover {
+    border-color: rgba(143, 227, 243, 0.7);
+  }
+  .trust strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+  }
+  .trust span {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.76);
+  }
+  .hero-panel {
+    animation: fadeUp 1s 0.18s var(--ease) both;
+  }
   .panel-card {
-    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
-    backdrop-filter: blur(8px); border-radius: 24px; padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,.12);
+    position: relative;
+    overflow: hidden;
+    color: var(--text);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    animation: float 9s 1.4s ease-in-out infinite;
   }
-  .panel-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 1.25rem; }
-  .panel-card .clean li { color: rgba(255,255,255,.88); }
-  .panel-card .clean li::before { background: #8fe3f3; }
-  .panel-note { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.16); }
-  .panel-note .tag { background: rgba(255,255,255,.16); color: #fff; margin-bottom: .75rem; }
-  .panel-note p { color: rgba(255,255,255,.8); font-size: .95rem; }
+  .panel-title {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .panel-card .clean li {
+    color: var(--muted);
+  }
+  .panel-card .clean li::before {
+    background: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 95, 135, 0.12);
+  }
+  .panel-note {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .panel-note .tag {
+    background: var(--surface-alt);
+    border-color: var(--line);
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+  .panel-note p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    z-index: 1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .scroll-cue i {
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(rgba(143, 227, 243, 0.9), transparent);
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+  @media (min-width: 981px) {
+    .scroll-cue {
+      display: flex;
+    }
+  }
   @media (max-width: 900px) {
-    .hero { padding: 5rem 0 3.5rem; }
-    .hero-grid { grid-template-columns: 1fr; }
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+    .hero-photo {
+      background-attachment: scroll;
+      background-position: center;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
   }
-  @media (max-width: 560px) { .trust { grid-template-columns: 1fr; } }
+  @supports (-webkit-touch-callout: none) {
+    .hero-photo {
+      background-attachment: scroll;
+    }
+  }
+  @media (max-width: 560px) {
+    .trust {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .trust div {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding-top: 0.7rem;
+    }
+    .trust strong {
+      font-size: 1.15rem;
+    }
+  }
 </style>

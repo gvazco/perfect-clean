@@ -1,0 +1,376 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import PageHero from "../../components/PageHero.astro";
+import PlanCard from "../../components/PlanCard.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import { getPlans } from "../../lib/plans";
+
+export async function getStaticPaths() {
+  const plans = await getPlans();
+  return plans.map((plan) => ({
+    params: { slug: plan.id },
+    props: { plan },
+  }));
+}
+
+interface Props {
+  plan: CollectionEntry<"plans">;
+}
+
+const { plan } = Astro.props;
+const { data } = plan;
+const { Content } = await render(plan);
+
+const plans = await getPlans();
+const others = plans.filter((item) => item.id !== plan.id);
+
+const whatsappNumber = "5215581853675";
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  `Hola, me interesa el ${data.title}. ¿Me pueden dar más información?`,
+)}`;
+
+const site = "https://perfect-clean.gbvazco.net";
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: data.title,
+  description: data.seoDescription ?? data.description,
+  serviceType: "Limpieza y mantenimiento industrial",
+  url: `${site}/planes/${plan.id}/`,
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Perfect Clean",
+    url: site,
+  },
+  areaServed: [
+    "Puebla",
+    "Ciudad de México",
+    "Querétaro",
+    "Tlaxcala",
+    "Pachuca",
+  ],
+};
+---
+
+<Layout
+  title={`${data.title} | Planes de limpieza | Perfect Clean`}
+  description={data.seoDescription ?? data.description}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  </Fragment>
+
+  <Header />
+  <main id="contenido">
+    <PageHero
+      split
+      eyebrow="Plan de limpieza"
+      title={data.title}
+      lead={data.tagline}
+      breadcrumbs={[
+        { href: "/", label: "Inicio" },
+        { href: "/planes/", label: "Planes" },
+      ]}
+      current={data.title}
+    >
+      <Fragment slot="aside">
+        <aside class="plan-summary card" aria-label="Resumen del plan">
+          {data.badge && <span class="tag">{data.badge}</span>}
+          <p class="summary-desc">{data.description}</p>
+          <h2>Qué incluye</h2>
+          <ul class="clean">
+            {data.features.map((feature) => <li>{feature}</li>)}
+          </ul>
+          {data.idealFor.length > 0 && (
+            <div class="summary-ideal">
+              <span class="summary-label">Ideal para</span>
+              <div class="summary-chips">
+                {data.idealFor.map((item) => <span class="chip">{item}</span>)}
+              </div>
+            </div>
+          )}
+        </aside>
+      </Fragment>
+
+      <a class="btn btn-primary" href="#contacto">Solicitar cotización</a>
+      <a
+        class="btn btn-wsp"
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Preguntar por WhatsApp
+      </a>
+      <a class="btn btn-outline" href="/planes/">Comparar planes</a>
+    </PageHero>
+
+    <section class="section plan-body">
+      <div class="container plan-layout">
+        <article class="plan-prose">
+          <Content />
+        </article>
+
+        <aside class="plan-side reveal" style="--delay: 120ms">
+          <div class="card side-card">
+            <p class="eyebrow">Siguiente paso</p>
+            <h2>Cotiza tu {data.title}</h2>
+            <p>
+              Cuéntanos de tus espacios y te enviamos una propuesta a la medida,
+              sin costo y sin compromiso.
+            </p>
+            <a class="btn btn-primary" href="#contacto">
+              Solicitar cotización
+            </a>
+            <a
+              class="btn btn-wsp"
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+            <div class="side-contact">
+              <span>¿Prefieres llamar?</span>
+              <a href="tel:2226060311">222 606 0311</a>
+            </div>
+            <a class="side-back" href="/planes/">← Comparar planes</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    {others.length > 0 && (
+      <section class="section section-alt">
+        <div class="container">
+          <div class="heading reveal">
+            <p class="eyebrow">Sigue comparando</p>
+            <h2 class="section-title">Otros planes</h2>
+            <p class="section-lead">
+              Revisa las otras coberturas y elige la que mejor se adapte a tu
+              operación.
+            </p>
+          </div>
+          <div class="grid other-grid">
+            {others.map((other, index) => (
+              <PlanCard plan={other} index={index} ctaLabel="Ver plan" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Contact preselectedPlan={data.title} />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .plan-summary {
+    padding: 1.6rem;
+    color: var(--text);
+  }
+  .plan-summary .tag {
+    margin-bottom: 1rem;
+  }
+  .summary-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+  .plan-summary h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+  }
+  .plan-summary .clean {
+    margin-bottom: 1.1rem;
+  }
+  .plan-summary .clean li {
+    font-size: 0.9rem;
+  }
+  .summary-ideal {
+    border-top: 1px solid var(--line);
+    padding-top: 0.9rem;
+  }
+  .summary-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  .summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    display: inline-flex;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--primary-dark);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .plan-body {
+    background: var(--surface);
+  }
+  .plan-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .plan-prose {
+    max-width: 760px;
+  }
+  .plan-prose :global(h2) {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin: 2.5rem 0 1rem;
+  }
+  .plan-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .plan-prose :global(h3) {
+    font-size: 1.15rem;
+    margin: 1.75rem 0 0.5rem;
+    color: var(--primary-dark);
+  }
+  .plan-prose :global(p) {
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .plan-prose :global(ul),
+  .plan-prose :global(ol) {
+    margin: 0 0 1.2rem 1.2rem;
+    color: var(--muted);
+  }
+  .plan-prose :global(li) {
+    padding-left: 0.25rem;
+    margin-bottom: 0.45rem;
+  }
+  .plan-prose :global(li::marker) {
+    color: var(--accent);
+  }
+  .plan-prose :global(strong) {
+    color: var(--text);
+  }
+  .plan-prose :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .plan-prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 0.8rem 0.8rem 0;
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+  .plan-prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+  .plan-prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 2rem 0;
+  }
+  .plan-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+  .plan-prose :global(th),
+  .plan-prose :global(td) {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .plan-prose :global(th) {
+    color: var(--text);
+    font-family: var(--font-display);
+  }
+  .plan-prose :global(img) {
+    border-radius: var(--radius);
+    margin: 1.5rem 0;
+  }
+
+  .plan-side {
+    position: sticky;
+    top: 100px;
+  }
+  .side-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .side-card h2 {
+    font-size: 1.3rem;
+  }
+  .side-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .side-card .btn {
+    width: 100%;
+  }
+  .side-contact {
+    margin-top: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .side-contact a {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .side-back {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.25s var(--ease);
+  }
+  .side-back:hover {
+    color: var(--primary);
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 2.75rem;
+  }
+  .heading .section-lead {
+    margin-inline: auto;
+  }
+  .other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  @media (max-width: 960px) {
+    .plan-layout {
+      grid-template-columns: 1fr;
+    }
+    .plan-prose {
+      max-width: none;
+    }
+    .plan-side {
+      position: static;
+    }
+    .other-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

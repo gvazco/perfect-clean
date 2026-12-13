@@ -26,13 +26,13 @@ const special = [
 ---
 <section class="section" id="servicios">
   <div class="container">
-    <div class="heading">
+    <div class="heading reveal">
       <p class="eyebrow">Nuestros servicios</p>
       <h2 class="section-title">Soluciones avanzadas y servicios especiales</h2>
       <p class="section-lead">Cubrimos desde la operación rutinaria hasta intervenciones técnicas especializadas, con protocolos y personal preparado.</p>
     </div>
     <div class="grid service-grid">
-      <article class="card">
+      <article class="card service-card reveal" style="--delay: 60ms">
         <div class="card-head">
           <span class="tag">Servicios avanzados</span>
           <h3>Capacitación, seguridad y cumplimiento</h3>
@@ -42,7 +42,7 @@ const special = [
         </ul>
         <p class="reg">Estamos regulados y enfocados en operación segura.</p>
       </article>
-      <article class="card">
+      <article class="card service-card reveal" style="--delay: 150ms">
         <div class="card-head">
           <span class="tag">Servicios especiales*</span>
           <h3>Intervenciones profundas y técnicas</h3>
@@ -57,6 +57,18 @@ const special = [
 <style>
   .heading { margin-bottom: 2.75rem; }
   .service-grid { grid-template-columns: .9fr 1.1fr; }
+  .service-card { position: relative; overflow: hidden; }
+  .service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    opacity: 0;
+    transition: opacity .3s var(--ease);
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
   .card-head { margin-bottom: 1.5rem; }
   .card-head .tag { margin-bottom: .75rem; }
   .card h3 { font-size: 1.55rem; line-height: 1.25; }

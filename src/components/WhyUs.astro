@@ -29,7 +29,7 @@ const reasons = [
 <section class="section section-alt" id="por-que">
   <div class="container">
     <div class="grid why-grid">
-      <div>
+      <div class="reveal-left reveal">
         <p class="eyebrow">¿Por qué elegirnos?</p>
         <h2 class="section-title">
           Confianza, formalidad y resultados visibles
@@ -57,7 +57,7 @@ const reasons = [
       </div>
       <div class="grid reasons">
         {reasons.map((r, i) => (
-          <article class="reason card">
+          <article class="reason card reveal" style={`--delay:${i * 70}ms`}>
             <span class="num">0{i + 1}</span>
             <div>
               <h3>{r.title}</h3>
@@ -89,7 +89,7 @@ const reasons = [
   .highlight p:last-child {
     color: rgba(255, 255, 255, 0.85);
   }
-  .highlight-img {
+  .highlight :global(img) {
     width: 100%;
     height: auto;
     margin-top: 1.25rem;
@@ -105,16 +105,26 @@ const reasons = [
     padding: 1.25rem 1.4rem;
     box-shadow: none;
   }
+  .reason:hover {
+    transform: translateX(4px);
+    border-color: rgba(37, 176, 201, 0.4);
+  }
   .num {
     flex: 0 0 2.5rem;
     height: 2.5rem;
     border-radius: 0.75rem;
     display: grid;
     place-items: center;
-    background: rgba(11, 95, 135, 0.1);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-family: var(--font-display);
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 20px -12px rgba(8, 70, 102, 0.8);
+    transition: transform 0.3s var(--ease);
+  }
+  .reason:hover .num {
+    transform: rotate(-4deg) scale(1.05);
   }
   .reason h3 {
     font-size: 1.05rem;

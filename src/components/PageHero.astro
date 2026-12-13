@@ -1,0 +1,158 @@
+---
+interface Crumb {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+  current?: string;
+  split?: boolean;
+}
+
+const {
+  title,
+  eyebrow = "Planes",
+  lead,
+  breadcrumbs = [],
+  current,
+  split = false,
+} = Astro.props;
+
+const hasActions = Astro.slots.has("default");
+const hasAside = Astro.slots.has("aside");
+---
+
+<section class:list={["page-hero", { split }]}>
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-orb" aria-hidden="true"></div>
+
+  <div class:list={["container", "page-hero-inner", { "page-hero-grid": split }]}>
+    <div class="page-hero-copy">
+      {breadcrumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Ruta de navegación">
+          {breadcrumbs.map((crumb) => (
+            <>
+              <a href={crumb.href}>{crumb.label}</a>
+              <span aria-hidden="true">/</span>
+            </>
+          ))}
+          {current && <span aria-current="page">{current}</span>}
+        </nav>
+      )}
+
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      {hasActions && (
+        <div class="actions">
+          <slot />
+        </div>
+      )}
+    </div>
+
+    {split && hasAside && (
+      <div class="page-hero-aside">
+        <slot name="aside" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(37, 176, 201, 0.3), transparent 36%),
+      linear-gradient(135deg, #062f45 0%, #0b5f87 55%, #1379a5 100%);
+  }
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 35%, transparent 78%);
+  }
+  .page-hero-orb {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: -220px;
+    right: -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 176, 201, 0.4), transparent 66%);
+    animation: floatSlow 15s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .page-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .page-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .page-hero-copy {
+    animation: fadeUp 0.8s var(--ease) both;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 1.6rem;
+  }
+  .crumbs a {
+    color: rgba(255, 255, 255, 0.78);
+    transition: color 0.25s var(--ease);
+  }
+  .crumbs a:hover {
+    color: #fff;
+  }
+  .crumbs span[aria-current="page"] {
+    color: #8fe3f3;
+    font-weight: 600;
+  }
+  .eyebrow {
+    color: #a8dff0;
+  }
+  .eyebrow::before {
+    background: linear-gradient(90deg, #8fe3f3, transparent);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    max-width: 780px;
+  }
+  .lead {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.08rem;
+    max-width: 660px;
+    margin-bottom: 1.8rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  @media (max-width: 960px) {
+    .page-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
