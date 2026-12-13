@@ -54,6 +54,15 @@ const schema = {
     />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/p-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="Perfect Clean" />
@@ -67,6 +76,7 @@ const schema = {
     <meta name="twitter:image" content={ogImage} />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">
@@ -74,13 +84,29 @@ const schema = {
     </a>
     <slot />
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
-      AOS.init({
-        easing: "ease",
-        duration: 1800,
-        once: true,
-      });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const revealItems = Array.from(
+        document.querySelectorAll<HTMLElement>(".reveal"),
+      );
+
+      if (reduceMotion.matches) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      }
     </script>
   </body>
 </html>

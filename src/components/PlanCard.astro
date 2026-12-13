@@ -1,0 +1,114 @@
+---
+import type { Plan } from "../lib/plans";
+
+interface Props {
+  plan: Plan;
+  index?: number;
+  ctaLabel?: string;
+}
+
+const { plan, index = 0, ctaLabel = "Conocer plan" } = Astro.props;
+const { data } = plan;
+const href = `/planes/${plan.id}/`;
+---
+
+<article
+  class:list={["card", "plan", { featured: data.featured }, "reveal"]}
+  style={`--delay:${index * 90}ms`}
+>
+  {data.badge && <span class="tag">{data.badge}</span>}
+  <h3><a href={href}>{data.title}</a></h3>
+  <p class="desc">{data.tagline}</p>
+  <ul class="clean">
+    {data.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+  {data.idealFor.length > 0 && (
+    <p class="ideal">
+      <span>Ideal para:</span> {data.idealFor.join(" · ")}
+    </p>
+  )}
+  <a class="btn btn-primary" href={href}>{ctaLabel}</a>
+</article>
+
+<style>
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .plan::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+  }
+  .plan:hover {
+    transform: translateY(-6px);
+  }
+  .plan:hover::before {
+    opacity: 1;
+  }
+  .plan .tag {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+  }
+  .plan h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .plan h3 a {
+    color: inherit;
+    transition: color 0.25s var(--ease);
+  }
+  .plan h3 a:hover {
+    color: var(--primary);
+  }
+  .plan .desc {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    min-height: 3.2rem;
+  }
+  .plan .clean {
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+  .plan .ideal {
+    margin-bottom: 1.35rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .plan .ideal span {
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .plan .btn {
+    width: 100%;
+  }
+  .plan.featured {
+    border-color: rgba(11, 95, 135, 0.35);
+    background: linear-gradient(180deg, #fff, #f2faff);
+    transform: translateY(-4px);
+    box-shadow: 0 28px 60px -34px rgba(8, 70, 102, 0.55);
+  }
+  .plan.featured::before {
+    opacity: 1;
+  }
+  .plan.featured:hover {
+    transform: translateY(-8px);
+  }
+  @media (max-width: 960px) {
+    .plan.featured {
+      transform: none;
+    }
+    .plan .desc {
+      min-height: 0;
+    }
+  }
+</style>

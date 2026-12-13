@@ -1,0 +1,219 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import PageHero from "../../components/PageHero.astro";
+import PlanCard from "../../components/PlanCard.astro";
+import Process from "../../components/Process.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import { getPlans } from "../../lib/plans";
+
+const plans = await getPlans();
+const whatsappNumber = "5215581853675";
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hola, me gustaría recibir asesoría para elegir un plan de limpieza con Perfect Clean.",
+)}`;
+---
+
+<Layout
+  title="Planes de limpieza industrial | Perfect Clean"
+  description="Conoce los planes de limpieza y mantenimiento de Perfect Clean: rutina diaria, cobertura integral y gestión completa con servicios especiales. Cobertura en Puebla, CDMX, Querétaro, Tlaxcala y Pachuca."
+>
+  <Header />
+  <main id="contenido">
+    <PageHero
+      eyebrow="Planes"
+      title="Un plan de limpieza para cada operación"
+      lead="Elige la cobertura que mejor se adapte a tus espacios. Todos los planes se ajustan después de un levantamiento en sitio, sin costo y sin compromiso."
+      breadcrumbs={[{ href: "/", label: "Inicio" }]}
+      current="Planes"
+    >
+      <a class="btn btn-primary" href="#contacto">Solicitar cotización</a>
+      <a
+        class="btn btn-wsp"
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Hablar por WhatsApp
+      </a>
+      <a class="btn btn-outline" href="#lista-planes">Ver planes</a>
+    </PageHero>
+
+    <section class="section" id="lista-planes">
+      <div class="container">
+        <div class="heading reveal">
+          <p class="eyebrow">Elige tu cobertura</p>
+          <h2 class="section-title">Tres formas de trabajar con nosotros</h2>
+          <p class="section-lead">
+            Cada plan define el alcance de la rutina y los servicios que se
+            integran. Podemos combinarlos o ajustarlos según tu operación.
+          </p>
+        </div>
+
+        <div class="grid plans-grid">
+          {plans.map((plan, index) => (
+            <PlanCard plan={plan} index={index} ctaLabel="Ver plan completo" />
+          ))}
+        </div>
+
+        <div class="includes reveal">
+          <p class="includes-title">Todos los planes incluyen</p>
+          <div class="includes-grid">
+            <div>
+              <strong>Personal capacitado</strong>
+              <span>Inducción, uniforme y protocolos</span>
+            </div>
+            <div>
+              <strong>Proveedor REPSE</strong>
+              <span>Actividad especializada</span>
+            </div>
+            <div>
+              <strong>Materiales flexibles</strong>
+              <span>Con o sin insumos incluidos</span>
+            </div>
+            <div>
+              <strong>Cobertura regional</strong>
+              <span>Puebla, CDMX, Querétaro, Tlaxcala y Pachuca</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Process />
+
+    <section class="section">
+      <div class="container">
+        <div class="choose-card card reveal">
+          <div>
+            <p class="eyebrow">Asesoría sin costo</p>
+            <h2 class="section-title">¿No sabes cuál elegir?</h2>
+            <p class="section-lead">
+              Agenda un levantamiento y te recomendamos el plan que mejor se
+              ajuste a tus espacios, tu frecuencia y tu presupuesto.
+            </p>
+          </div>
+          <div class="choose-actions">
+            <a class="btn btn-primary" href="#contacto">
+              Agendar levantamiento
+            </a>
+            <a class="btn btn-outline" href="tel:2226060311">
+              Llamar (222) 606 0311
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .heading {
+    text-align: center;
+    margin-bottom: 2.75rem;
+  }
+  .heading .section-lead {
+    margin-inline: auto;
+  }
+  .plans-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .includes {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, #fff, #f2faff);
+    box-shadow: var(--shadow);
+  }
+  .includes-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+  }
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .includes-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .includes-grid strong {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .includes-grid span {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .choose-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    color: #fff;
+    border: none;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(37, 176, 201, 0.3), transparent 42%),
+      linear-gradient(135deg, var(--primary-dark), #0d3d58);
+    box-shadow: var(--shadow-lg);
+  }
+  .choose-card .eyebrow {
+    color: #a8dff0;
+  }
+  .choose-card .section-title {
+    color: #fff;
+  }
+  .choose-card .section-lead {
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 0;
+  }
+  .choose-card .btn-primary {
+    background: #fff;
+    color: var(--primary-dark);
+    box-shadow: none;
+  }
+  .choose-card .btn-primary:hover {
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.55);
+  }
+  .choose-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+  @media (max-width: 1020px) {
+    .plans-grid {
+      grid-template-columns: 1fr;
+    }
+    .includes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .choose-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .choose-actions {
+      width: 100%;
+    }
+    .choose-actions .btn {
+      width: 100%;
+    }
+  }
+  @media (max-width: 560px) {
+    .includes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
