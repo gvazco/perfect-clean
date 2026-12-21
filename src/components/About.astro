@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import aboutMain from "../assets/images/Grid/Ixtlahuaca-22.jpg";
-import aboutDetail from "../assets/images/Grid/Ixtlahuaca-24.jpg";
+import aboutMain from "../assets/images/Grid/limpieza-01.webp";
+import aboutDetail from "../assets/images/Grid/perfect_clean_floor_03.jpg";
 
 const values = [
   "Empleo formal y cumplimiento fiscal.",
@@ -57,9 +57,9 @@ const stats = [
         Más que limpieza: una operación que cuida tu negocio.
       </h2>
       <p class="about-text">
-        Operamos desde Puebla para resolver una necesidad concreta: que
-        las empresas tengan instalaciones limpias, seguras y listas para operar
-        sin distraer a su equipo. Atendemos industria, corporativos, comercios y
+        Operamos desde Puebla para resolver una necesidad concreta: que las
+        empresas tengan instalaciones limpias, seguras y listas para operar sin
+        distraer a su equipo. Atendemos industria, corporativos, comercios y
         obras en Puebla, CDMX, Querétaro, Tlaxcala y Pachuca.
       </p>
       <p class="about-text">
@@ -81,7 +81,10 @@ const stats = [
                 stroke="currentColor"
                 stroke-width="3"
               >
-                <path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"
+                <path
+                  d="M5 12l5 5L20 7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 ></path>
               </svg>
             </span>
@@ -99,7 +102,9 @@ const stats = [
         ))}
       </div>
 
-      <a class="btn btn-primary" href="#proceso">Conoce nuestro proceso</a>
+      <a class="btn btn-primary" href="#proceso">
+        Conoce nuestro proceso
+      </a>
     </div>
   </div>
 </section>
@@ -107,7 +112,12 @@ const stats = [
 <style>
   .about {
     overflow: hidden;
-    background: linear-gradient(180deg, var(--bg) 0%, #ffffff 55%, var(--bg) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--bg) 0%,
+      #ffffff 55%,
+      var(--bg) 100%
+    );
   }
   .about-glow {
     position: absolute;
@@ -116,7 +126,11 @@ const stats = [
     width: 460px;
     height: 460px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(37, 176, 201, 0.14), transparent 68%);
+    background: radial-gradient(
+      circle,
+      rgba(37, 176, 201, 0.14),
+      transparent 68%
+    );
     animation: floatSlow 16s ease-in-out infinite;
     pointer-events: none;
   }
