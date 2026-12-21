@@ -1,32 +1,24 @@
 ---
 import { Image, getImage } from "astro:assets";
 
-import shot01 from "../assets/images/Grid/AF1QipM2EViNJcORZz71c79F7hjRFoGszxQGy_NzDlG_=w1024-h640.jpg";
-import shot02 from "../assets/images/Grid/AF1QipPvQKA6RM346qFUBc72PlC97rklJuzxz7OEnl2L=w1024-h1639.jpg";
-import shot03 from "../assets/images/Grid/LaPazWallpaper.webp";
-import shot04 from "../assets/images/Grid/AF1QipN_63tAfLwDADmKaYn-qtayZXRWSKaw_ohJgvvQ=w1024-h640.jpg";
-import shot05 from "../assets/images/Grid/Ixtlahuaca-24.jpg";
-import shot06 from "../assets/images/Grid/GraphicSciencesII.webp";
-import shot07 from "../assets/images/Grid/AF1QipNwFDBWF6LpSpiOU9NbQKcjRG-CkX9M8qebOp6x=w1024-h639.jpg";
-import shot08 from "../assets/images/Grid/Ixtlahuaca-22.jpg";
-import shot09 from "../assets/images/Grid/AF1QipP5rsCAmD3_PEQ6pcGLVF9KR8VeTMqLTvF6VPfF=w1024-h639.jpg";
-import shot10 from "../assets/images/Grid/LaPaz.webp";
-import shot11 from "../assets/images/Grid/VallejoSaldos.webp";
-import shot12 from "../assets/images/Grid/limpieza-01.webp";
+import shot01 from "../assets/images/Grid/perfect_clean_windows.jpg";
+import shot03 from "../assets/images/Grid/jardin_before_after.jpg";
+import shot04 from "../assets/images/Grid/perfect_clean_floor_01.jpg";
+import shot05 from "../assets/images/Grid/perfect_clean_floor_02.jpg";
+import shot06 from "../assets/images/Grid/perfect_clean_floor_03.jpg";
+import shot07 from "../assets/images/Grid/limpieza-01.webp";
 
 const items = [
-  { src: shot01, tag: "Industria", caption: "Limpieza industrial" },
-  { src: shot02, tag: "Altura", caption: "Trabajos en altura" },
-  { src: shot03, tag: "Estacionamientos", caption: "Lavado de vialidades" },
-  { src: shot04, tag: "Sanitización", caption: "Sanitización de espacios" },
-  { src: shot05, tag: "Técnica", caption: "Limpieza especializada" },
-  { src: shot06, tag: "Corporativo", caption: "Mantenimiento de oficinas" },
-  { src: shot07, tag: "Pisos", caption: "Lavado y pulido de pisos" },
-  { src: shot08, tag: "Obra", caption: "Limpieza de obra fina" },
-  { src: shot09, tag: "Cristales", caption: "Cristales y domos" },
-  { src: shot10, tag: "Comercial", caption: "Áreas comerciales" },
-  { src: shot11, tag: "Profunda", caption: "Limpieza profunda" },
-  { src: shot12, tag: "Equipo", caption: "Equipo Perfect Clean" },
+  {
+    src: shot01,
+    tag: "Altura",
+    caption: "Limpieza de cristales y ventanas",
+  },
+  { src: shot03, tag: "Jardineria", caption: "Servicios de Jardineria" },
+  { src: shot04, tag: "Pisos", caption: "Lavado y pulido de pisos" },
+  { src: shot05, tag: "Pisos", caption: "Lavado y pulido de pisos" },
+  { src: shot06, tag: "Pisos", caption: "Lavado y pulido de pisos" },
+  { src: shot07, tag: "Corporativo", caption: "Mantenimiento de oficinas" },
 ];
 
 const crops = [360, 640, 900];
@@ -110,12 +102,18 @@ const shots = await Promise.all(
 
     <div class="portfolio-cta reveal" style="--delay: 120ms">
       <p>¿Quieres ver un caso aplicado a tu operación?</p>
-      <a class="btn btn-primary" href="#contacto">Agenda un recorrido</a>
+      <a class="btn btn-primary" href="#contacto">
+        Agenda un recorrido
+      </a>
     </div>
   </div>
 </section>
 
-<dialog class="lightbox" id="galeria-lightbox" aria-label="Vista ampliada del portafolio">
+<dialog
+  class="lightbox"
+  id="galeria-lightbox"
+  aria-label="Vista ampliada del portafolio"
+>
   <button class="lightbox-close" type="button" aria-label="Cerrar imagen">
     <svg
       width="20"
@@ -137,7 +135,11 @@ const shots = await Promise.all(
     overflow: hidden;
     color: #fff;
     background:
-      radial-gradient(circle at 85% 0%, rgba(37, 176, 201, 0.16), transparent 38%),
+      radial-gradient(
+        circle at 85% 0%,
+        rgba(37, 176, 201, 0.16),
+        transparent 38%
+      ),
       linear-gradient(160deg, #071d2a 0%, #0a2a3d 55%, #082334 100%);
   }
   .portfolio-glow {
@@ -151,7 +153,11 @@ const shots = await Promise.all(
     height: 480px;
     top: -220px;
     left: -160px;
-    background: radial-gradient(circle, rgba(37, 176, 201, 0.2), transparent 68%);
+    background: radial-gradient(
+      circle,
+      rgba(37, 176, 201, 0.2),
+      transparent 68%
+    );
     animation: floatSlow 17s ease-in-out infinite;
   }
   .glow-b {
@@ -159,7 +165,11 @@ const shots = await Promise.all(
     height: 420px;
     bottom: -220px;
     right: -140px;
-    background: radial-gradient(circle, rgba(143, 227, 243, 0.12), transparent 68%);
+    background: radial-gradient(
+      circle,
+      rgba(143, 227, 243, 0.12),
+      transparent 68%
+    );
     animation: drift 21s ease-in-out infinite;
   }
   .heading {
@@ -380,21 +390,26 @@ const shots = await Promise.all(
 </style>
 
 <script>
-  const lightbox = document.querySelector<HTMLDialogElement>("#galeria-lightbox");
+  const lightbox =
+    document.querySelector<HTMLDialogElement>("#galeria-lightbox");
   const lightboxImg = document.querySelector<HTMLImageElement>("#lightbox-img");
-  const lightboxCaption = document.querySelector<HTMLElement>("#lightbox-caption");
-  const closeButton = lightbox?.querySelector<HTMLButtonElement>(".lightbox-close");
+  const lightboxCaption =
+    document.querySelector<HTMLElement>("#lightbox-caption");
+  const closeButton =
+    lightbox?.querySelector<HTMLButtonElement>(".lightbox-close");
 
-  document.querySelectorAll<HTMLButtonElement>(".shot-btn").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!lightbox || !lightboxImg || !lightboxCaption) return;
-      const caption = button.dataset.caption ?? "";
-      lightboxImg.src = button.dataset.full ?? "";
-      lightboxImg.alt = caption;
-      lightboxCaption.textContent = caption;
-      lightbox.showModal();
+  document
+    .querySelectorAll<HTMLButtonElement>(".shot-btn")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!lightbox || !lightboxImg || !lightboxCaption) return;
+        const caption = button.dataset.caption ?? "";
+        lightboxImg.src = button.dataset.full ?? "";
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.showModal();
+      });
     });
-  });
 
   closeButton?.addEventListener("click", () => lightbox?.close());
 
